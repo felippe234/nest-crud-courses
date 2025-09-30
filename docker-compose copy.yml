@@ -1,0 +1,19 @@
+version: '3.9'
+
+services:
+  db:
+    image: mysql:8.0               # Usa a imagem oficial do MySQL (versão 8.0)
+    container_name: nest_crud_mysql
+    restart: unless-stopped        # Reinicia sempre, exceto quando parado manualmente
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword  # Senha do usuário root
+      MYSQL_DATABASE: nest_crud          # Cria um banco de dados chamado "nest_crud"
+      MYSQL_USER: nest                   # Cria um usuário adicional chamado "nest"
+      MYSQL_PASSWORD: nest               # Senha do usuário "nest"
+    ports:
+      - "3306:3306"                      # Expõe a porta 3306 (padrão do MySQL)
+    volumes:
+      - mysql_data:/var/lib/mysql        # Volume persistente para os dados do MySQL
+
+volumes:
+  mysql_data:                             # Define o volume

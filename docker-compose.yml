@@ -1,0 +1,19 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:16              # Usa a imagem oficial do MySQL (versão 8.0)
+    container_name: nest_crud_pg
+    restart: unless-stopped        # Reinicia sempre, exceto quando parado manualmente
+    environment:
+     
+      POSTGRES_DB: nest_crud          # Cria um banco de dados chamado "nest_crud"
+      POSTGRES_USER: nest                   # Cria um usuário adicional chamado "nest"
+      POSTGRES_PASSWORD: nest               # Senha do usuário "nest"
+    ports:
+      - "3306:5432"                      # Expõe a porta 3306 (padrão do MySQL)
+    volumes:
+      - pgdata_data:/var/lib/postgresql/data       # Volume persistente para os dados do MySQL
+
+volumes:
+  pgdata_data:                             # Define o volume
